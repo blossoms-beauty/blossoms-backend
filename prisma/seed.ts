@@ -1,6 +1,5 @@
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
-import { hashPassword } from '../src/auth/password.util';
-import { CMS_RESOURCES } from '../src/auth/permissions.constants';
 import {
   DEFAULT_AVAILABILITY,
   DEFAULT_BOOKINGS,
@@ -14,6 +13,7 @@ import {
   parsePricePence,
 } from '../src/cms/cms.service';
 import catalogData from './catalog-seed.json';
+import { seedSuperAdmin } from './seed-admin';
 
 const catalog = catalogData as unknown as {
   services: {
@@ -45,58 +45,6 @@ const slugify = (value: string) =>
     .normalize('NFKD')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-
-async function seedSuperAdmin() {
-  const username = (process.env.SUPER_ADMIN_USERNAME ?? 'admin')
-    .trim()
-    .toLowerCase();
-  const password = process.env.SUPER_ADMIN_PASSWORD ?? '123admin@';
-  const passwordHash = await hashPassword(password);
-
-  const superAdmin = await prisma.user.upsert({
-    where: { username },
-    update: {
-      name: 'Super Admin',
-      role: 'super_admin',
-      status: true,
-      passwordHash,
-    },
-    create: {
-      name: 'Super Admin',
-      username,
-      email: 'admin@blossomsbeauty.co.uk',
-      role: 'super_admin',
-      status: true,
-      passwordHash,
-    },
-  });
-
-  for (const resource of CMS_RESOURCES) {
-    await prisma.userPermission.upsert({
-      where: {
-        userId_resource: { userId: superAdmin.id, resource },
-      },
-      update: {
-        canView: true,
-        canCreate: true,
-        canEdit: true,
-        canDelete: true,
-      },
-      create: {
-        userId: superAdmin.id,
-        resource,
-        canView: true,
-        canCreate: true,
-        canEdit: true,
-        canDelete: true,
-      },
-    });
-  }
-
-  console.log(
-    `Seeded Super Admin user (username: "${superAdmin.username}", role: "${superAdmin.role}", id: ${superAdmin.id}).`,
-  );
-}
 
 async function seedCatalog() {
   const categories = new Map<number, number>();
@@ -287,7 +235,7 @@ async function seedCmsContent() {
 }
 
 async function main() {
-  await seedSuperAdmin();
+  await seedSuperAdmin(prisma);
   await seedCatalog();
   await seedCmsContent();
 }

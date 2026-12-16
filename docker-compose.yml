@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: blossoms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-blossoms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-blossoms}
+      POSTGRES_DB: ${POSTGRES_DB:-db_blossoms}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-blossoms} -d ${POSTGRES_DB:-db_blossoms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend-dev:
+    image: blossombeauty/blossom-beauty:backend-dev
+    build: .
+    container_name: backend-dev
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+      - path: .env.local
+        required: false
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-blossoms}:${POSTGRES_PASSWORD:-blossoms}@postgres:5432/${POSTGRES_DB:-db_blossoms}?schema=public
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000,http://localhost:3001}
+    ports:
+      - "${PORT:-4000}:4000"
+
+volumes:
+  postgres_data:
