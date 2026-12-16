@@ -1,0 +1,435 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "title": "Eyebrows & eyelashes",
+      "slug": "eyebrows-eyelashes",
+      "path": "/assets/services/4.jpg",
+      "description": "Define your natural beauty with expert lash and brow tinting, shaping, and lifting treatments."
+    },
+    {
+      "id": 2,
+      "title": "Eyelash Extension",
+      "slug": "eyelash-extension",
+      "path": "/assets/services/4.jpg",
+      "description": "Enhance and define your eyes with individual lash extensions and a classic full set."
+    },
+    {
+      "id": 3,
+      "title": "Nails",
+      "slug": "nails",
+      "path": "/assets/services/1.jpg",
+      "description": "Professional manicure treatments to care for and enhance your nails."
+    },
+    {
+      "id": 4,
+      "title": "Pedicure",
+      "slug": "pedicure",
+      "path": "/assets/services/1.jpg",
+      "description": "Relaxing pedicure treatments to leave your feet feeling refreshed."
+    },
+    {
+      "id": 5,
+      "title": "Body waxing",
+      "slug": "body-waxing",
+      "path": "/assets/services/6.jpg",
+      "description": "Expert threading and waxing services for smooth skin."
+    },
+    {
+      "id": 6,
+      "title": "Body waxing package",
+      "slug": "body-waxing-package",
+      "path": "/assets/services/6.jpg",
+      "description": "Contact us to learn more about our body waxing packages."
+    },
+    {
+      "id": 7,
+      "title": "Holistic Massage Therapies(Female only)",
+      "slug": "holistic-massage-therapies",
+      "path": "/assets/services/2.jpg",
+      "description": "Discover a range of holistic therapies and massage treatments designed to rejuvenate your spirit and promote overall wellness, providing a tranquil escape from the hustle and bustle of everyday life."
+    },
+    {
+      "id": 8,
+      "title": "Facial Therapies",
+      "slug": "facial-therapies",
+      "path": "/assets/services/5.jpg",
+      "description": "Discover rejuvenating facial therapies designed to enhance your natural beauty and promote radiant skin. Cleanse, hydrate, and revitalize your complexion, leaving you refreshed and glowing."
+    },
+    {
+      "id": 9,
+      "title": "Tinting package",
+      "slug": "tinting-package",
+      "path": "/assets/services/4.jpg",
+      "description": "Contact us to learn more about our lash and brow tinting packages."
+    },
+    {
+      "id": 10,
+      "title": "Special Packages",
+      "slug": "special-packages",
+      "path": "/assets/services/7.jpg",
+      "description": "Explore an array of tailored packages designed to enhance your eyebrows and lashes, ensuring a stunning look that fits your unique style and needs."
+    }
+  ],
+  "serviceItem": [
+    {
+      "id": 1,
+      "parent_id": 5,
+      "title": "Threading & Waxing",
+      "description": "Expert threading and waxing services to remove unwanted hair and shape your features. Gentle, precise, and tailored to your skin type for smooth and confident results.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Eyebrows + Forehead",
+          "value": "£7"
+        },
+        {
+          "key": "Lip",
+          "value": "£3"
+        },
+        {
+          "key": "Chin",
+          "value": "£3"
+        },
+        {
+          "key": "Brow & Lip",
+          "value": "£12"
+        },
+        {
+          "key": "Brow, Lip & Chin",
+          "value": "£18"
+        },
+        {
+          "key": "Nasal",
+          "value": "£10"
+        },
+        {
+          "key": "Under Arm",
+          "value": "£10"
+        },
+        {
+          "key": "1/2 Arm",
+          "value": "£18"
+        },
+        {
+          "key": "Full Arm",
+          "value": "£20"
+        },
+        {
+          "key": "1/2 Leg",
+          "value": "£18"
+        },
+        {
+          "key": "Full Leg",
+          "value": "£25"
+        },
+        {
+          "key": "Whole Face",
+          "value": "£20"
+        },
+        {
+          "key": "Bikini",
+          "value": "£15"
+        },
+        {
+          "key": "Brazilian",
+          "value": "£30"
+        },
+        {
+          "key": "Hollywood",
+          "value": "£32"
+        },
+        {
+          "key": "Back",
+          "value": "£30"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "parent_id": 7,
+      "title": "Massage & Therapies",
+      "description": "Discover a range of holistic therapies and massage treatments designed to rejuvenate your spirit and promote overall wellness, providing a tranquil escape from the hustle and bustle of everyday life.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Swedish Full Body Massage Therapy",
+          "value": "£55",
+          "duration": "1 hour",
+          "description": "Indulge in a soothing experience that melts away tension and revitalises your body. This full-body therapy combines gentle strokes and rhythmic kneading to promote relaxation and enhance your overall well-being. Discover a moment of tranquillity and let your stress fade away."
+        },
+        {
+          "key": "Hopi Ear Candles",
+          "value": "£25",
+          "duration": "30 min",
+          "description": "Experience soothing relief from sinus pressure and ear wax congestion with this gentle holistic treatment. Ideal for those seeking a calming and natural approach to ear and sinus care. Enjoy a relaxing session designed to leave you feeling refreshed and balanced."
+        },
+        {
+          "key": "Aromatic Full Body Massage Therapy",
+          "value": "£45",
+          "duration": "1 hour",
+          "description": "Experience relaxation like never before with our soothing full body massage designed to melt away tension. Fragrant oils enhance your senses, providing a tranquil experience that nourishes both body and mind."
+        },
+        {
+          "key": "Hot Stone — Full Body Massage Therapy",
+          "value": "£50",
+          "duration": "1 hour",
+          "description": "Experience deep relaxation as warm volcanic stones and nourishing oils melt away stress and tension. This holistic massage soothes aches and pains, leaving your body and mind feeling balanced and rejuvenated."
+        },
+        {
+          "key": "Back, Neck & Shoulder Massage Therapy",
+          "value": "£30",
+          "duration": "30 min",
+          "description": "Unwind and let your stress melt away with a soothing massage that targets the back, neck, and shoulders. This service promotes relaxation and helps alleviate tension, leaving you feeling rejuvenated and refreshed."
+        },
+        {
+          "key": "Indian Head Massage",
+          "value": "£30",
+          "duration": "35 min",
+          "description": "Let stress melt away as soothing techniques help balance, calm, and relieve built-up tension. Feel your mind clear and your body relax with this deeply restorative treatment."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "parent_id": 8,
+      "title": "Facials",
+      "description": "Discover rejuvenating facial therapies designed to enhance your natural beauty and promote radiant skin. Cleanse, hydrate, and revitalize your complexion, leaving you refreshed and glowing.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Holistic Aromatic Facial",
+          "value": "£45"
+        },
+        {
+          "key": "Mini Facial",
+          "value": "£30"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "parent_id": 3,
+      "title": "Nails",
+      "description": "Manicure services include filing, cuticle care, shaping, and buffing, leaving your nails beautifully groomed and expertly polished.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Gel Extension with French",
+          "value": "£40",
+          "duration": "1 hr 45 min",
+          "description": "Discover the elegance of beautifully extended nails crafted with a chic French finish. This service combines durable gel extensions with a timeless design."
+        },
+        {
+          "key": "Gel Nail Soak Off",
+          "value": "£10",
+          "duration": "30 min",
+          "description": "Removal of gel polish with a nail tidy up."
+        },
+        {
+          "key": "Nail Repair",
+          "value": "£5",
+          "duration": "5 min",
+          "description": "Revitalize your nails and restore their strength with our expert nail repair service."
+        },
+        {
+          "key": "Nail Art",
+          "value": "From £1.50 per nail",
+          "duration": "5 min",
+          "description": "Transform your nails into a canvas of nail designs and vibrant colours."
+        },
+        {
+          "key": "Children’s Manicure",
+          "value": "£20",
+          "duration": "1 hr",
+          "description": "Treat your little one to a delightful experience with a gentle manicure designed just for children. Includes light filing and shaping of the nails."
+        },
+        {
+          "key": "Gel X Extension (includes previous gel removal)",
+          "value": "£37",
+          "duration": "1 hr 30 min",
+          "description": "Transform your nails with stunning gel extensions that add length and shape. These durable extensions create a glamorous, elegant look."
+        },
+        {
+          "key": "French Nail Gel (includes previous gel removal)",
+          "value": "£32",
+          "duration": "1 hr 15 min",
+          "description": "Meticulously applied white tips on a beautiful natural base, leaving your nails looking polished and chic."
+        },
+        {
+          "key": "Gel Nail Manicure with BIAB",
+          "value": "£30",
+          "duration": "1 hr",
+          "description": "Gel manicure with BIAB, including filing, buffing, cuticle work, and shaping for beautiful, healthy nails with long-lasting colour and strength."
+        },
+        {
+          "key": "Classic Nail Manicure (Nail Varnish)",
+          "value": "£20",
+          "duration": "1 hr",
+          "description": "An essential service that enhances the natural elegance of your hands."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "parent_id": 4,
+      "title": "Pedicure",
+      "description": "Pamper your feet with our pedicure treatments. Relaxing, hygienic, and beautifying, leaving your feet soft, refreshed, and ready to show off.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Pedicure with Polish",
+          "value": "£35"
+        },
+        {
+          "key": "With Gel",
+          "value": "£37"
+        },
+        {
+          "key": "French Gel on Toes",
+          "value": "£37"
+        },
+        {
+          "key": "Gel on Toes (No Pedicure)",
+          "value": "£30"
+        },
+        {
+          "key": "French Gel (No Pedicure)",
+          "value": "£35"
+        },
+        {
+          "key": "Manicure & Pedicure with Gel",
+          "value": "£50"
+        },
+        {
+          "key": "Men’s Pedicure",
+          "value": "£30"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "parent_id": 1,
+      "title": "Eyelash & Brows Tint",
+      "description": "Transform your look with our eyelash and brow tint service, designed to enhance your natural beauty. This gentle treatment adds depth and definition, ensuring your lashes and brows frame your face beautifully for a polished appearance every day.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Eyelash & Brows Tint",
+          "value": "£20",
+          "duration": "30 min"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "parent_id": 1,
+      "title": "Eyelash Tint",
+      "description": "Transform your look with beautifully defined lashes that enhance your natural beauty. Our eyelash tinting service adds rich, lustrous colour, giving your lashes a fuller appearance without the need for mascara. Enjoy effortlessly stunning eyes that shine every day.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Eyelash Tint",
+          "value": "£12",
+          "duration": "20 min"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "parent_id": 1,
+      "title": "Eyebrow + Eyelash Tint + Shape — Patch test required before first treatment",
+      "description": "Enhance your natural beauty with perfectly shaped eyebrows and lush, tinted eyelashes. This service includes a patch test to ensure a comfortable and stunning look tailored just for you. Experience the joy of beautifully defined features that brighten your face!",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Eyebrow + Eyelash Tint + Shape — Patch test required before first treatment",
+          "value": "£25",
+          "duration": "30 min"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "parent_id": 1,
+      "title": "Lash Lift + Tint — Patch test required before first treatment",
+      "description": "Enhance your natural beauty with beautifully lifted and tinted lashes that frame your eyes perfectly. Enjoy a stunning, wide-eyed look that lasts, making your daily routine effortlessly glamorous. A patch test is required before your first treatment.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Lash Lift + Tint — Patch test required before first treatment",
+          "value": "£30",
+          "duration": "1 hr 15 min"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "parent_id": 1,
+      "title": "Patch Test",
+      "description": "Ensure your safety and the best results by visiting us at least 48 hours before your appointment. This quick test helps us check for any sensitivities, so you can enjoy your treatment with confidence.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Patch Test",
+          "value": "Free",
+          "duration": "10 min"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "parent_id": 2,
+      "title": "Eyelash Extensions",
+      "description": "Enhance and define your eyes with individual lash extensions and a classic full set.",
+      "pricingTitle": "Treatment",
+      "pricings": [
+        {
+          "key": "Soak Off",
+          "value": "£10",
+          "duration": "10 min",
+          "description": "A gentle removal service for existing eyelash extensions."
+        },
+        {
+          "key": "Individual Lash Extension",
+          "value": "£15",
+          "duration": "15 min",
+          "description": "Individual lash extensions to add definition to your natural lashes."
+        },
+        {
+          "key": "Classic Eyelash Extension",
+          "value": "£40",
+          "duration": "1 hour",
+          "description": "A classic full set of eyelash extensions for a defined, polished look."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "parent_id": 10,
+      "title": "Special Packages",
+      "description": "Explore an array of tailored packages designed to enhance your eyebrows and lashes, ensuring a stunning look that fits your unique style and needs.",
+      "pricingTitle": "Package",
+      "pricings": [
+        {
+          "key": "Pamper Me Package",
+          "value": "£120",
+          "duration": "3 hours",
+          "description": "Enjoy a manicure, pedicure, and holistic facial in one blissful experience. This luxurious package combines relaxing beauty treatments to rejuvenate your spirit and enhance your natural beauty, leaving you feeling refreshed and radiant."
+        },
+        {
+          "key": "Complete Body Therapy",
+          "value": "£100",
+          "duration": "2 hr 30 min",
+          "description": "Indulge in head-to-toe relaxation with a full body exfoliation, soothing back, neck, and shoulder massage, and a calming holistic facial. This revitalising combination leaves your skin feeling refreshed and your mind completely at ease."
+        },
+        {
+          "key": "Les Aromatiques Package",
+          "value": "£60",
+          "duration": "1 hr 30 min",
+          "description": "A relaxing holistic facial, back, neck, and shoulder massage."
+        }
+      ]
+    }
+  ]
+}

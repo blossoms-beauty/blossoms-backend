@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/testimonials/{{resourceId}}"
+method: DELETE
+auth:
+  type: noauth
+order: 5000

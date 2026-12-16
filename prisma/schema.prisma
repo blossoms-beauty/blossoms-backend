@@ -19,20 +19,230 @@ model Profile {
 }
 
 model User {
-  id     Int     @id @default(autoincrement())
-  name   String
-  email  String  @unique
-  dob    String
-  phone  String
-  status Boolean @default(true)
+  id             Int              @id @default(autoincrement())
+  name           String
+  username       String?          @unique
+  email          String?          @unique
+  googleId       String?          @unique
+  avatar         String?
+  dob            String?
+  phone          String?
+  role           String           @default("customer")
+  passwordHash   String?
+  marketingOptIn Boolean          @default(false)
+  status         Boolean          @default(true)
+  address        Address?
+  sessions       Session[]
+  appointments   Appointment[]
+  permissions    UserPermission[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model UserPermission {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  resource  String
+  canView   Boolean  @default(false)
+  canCreate Boolean  @default(false)
+  canEdit   Boolean  @default(false)
+  canDelete Boolean  @default(false)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, resource])
+  @@index([userId])
+}
+
+model Address {
+  id       Int     @id @default(autoincrement())
+  userId   Int     @unique
+  line1    String
+  line2    String?
+  town     String
+  county   String?
+  postcode String
+  country  String  @default("United Kingdom")
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model ServiceCategory {
+  id          Int       @id @default(autoincrement())
+  title       String
+  slug        String    @unique
+  description String?
+  image       String?
+  sortOrder   Int       @default(0)
+  isActive    Boolean   @default(true)
+  services    Service[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Service {
+  id           Int             @id @default(autoincrement())
+  categoryId   Int
+  title        String
+  slug         String          @unique
+  description  String?
+  pricingTitle String?         @default("Treatment")
+  image        String?
+  sortOrder    Int             @default(0)
+  isActive     Boolean         @default(true)
+  category     ServiceCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  treatments   Treatment[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model Treatment {
+  id               Int               @id @default(autoincrement())
+  serviceId        Int
+  name             String
+  description      String?
+  pricePence       Int?
+  priceLabel       String
+  durationMin      Int?
+  durationLabel    String?
+  sortOrder        Int               @default(0)
+  isBookable       Boolean           @default(true)
+  isActive         Boolean           @default(true)
+  service          Service           @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  appointmentItems AppointmentItem[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@unique([serviceId, name])
+  @@index([serviceId, isActive, sortOrder])
+}
+
+model BusinessHours {
+  id       Int     @id @default(autoincrement())
+  weekday  Int     @unique
+  opensAt  String?
+  closesAt String?
+  timezone String  @default("Europe/London")
+  isClosed Boolean @default(false)
+}
+
+model AvailabilitySlot {
+  id        Int      @id @default(autoincrement())
+  slotKey   String   @unique
+  date      String
+  timezone  String   @default("Europe/London")
+  staffId   String   @default("staff-001")
+  startsAt  DateTime
+  endsAt    DateTime
+  status    String   @default("available")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date, startsAt])
+}
+
+model Appointment {
+  id                    Int               @id @default(autoincrement())
+  referenceCode         String?           @unique
+  userId                Int?
+  customerName          String?
+  customerEmail         String?
+  customerPhone         String?
+  staff                 String?
+  durationLabel         String?
+  totalLabel            String?
+  startsAt              DateTime
+  endsAt                DateTime
+  timezone              String            @default("Europe/London")
+  status                String            @default("CONFIRMED")
+  paymentStatus         String            @default("UNPAID")
+  paymentMethod         String?
+  paidAmountPence       Int               @default(0)
+  currency              String            @default("gbp")
+  stripeSessionId       String?           @unique
+  stripePaymentIntentId String?           @unique
+  paidAt                DateTime?
+  notes                 String?
+  totalPence            Int
+  user                  User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items                 AppointmentItem[]
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  @@index([startsAt, endsAt, status])
+  @@index([userId, startsAt])
+}
+
+model AppointmentItem {
+  id            Int          @id @default(autoincrement())
+  appointmentId Int
+  treatmentId   Int?
+  nameSnapshot  String
+  priceLabel    String?
+  pricePence    Int
+  durationMin   Int
+  appointment   Appointment  @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  treatment     Treatment?   @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+
+  @@unique([appointmentId, treatmentId])
 }
 
 model Testimonial {
-  id       Int     @id @default(autoincrement())
-  name     String
-  role     String?
-  message  String
-  image    String?
-  rating   Int
-  isActive Boolean @default(true)
+  id        Int      @id @default(autoincrement())
+  name      String
+  role      String?
+  message   String
+  image     String?
+  rating    Int      @default(5)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model HeroSlide {
+  id          Int      @id @default(autoincrement())
+  heading     String
+  subheading  String
+  description String
+  image       String
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model WorkItem {
+  id        Int      @id @default(autoincrement())
+  path      String
+  title     String?
+  alt       String?
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model SiteSetting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique @default("default")
+  salonName String
+  about     Json
+  contact   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

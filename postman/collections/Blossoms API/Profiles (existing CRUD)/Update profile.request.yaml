@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/profiles/{{resourceId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Customer",
+      "description": "Updated profile"
+    }
+auth:
+  type: noauth
+order: 4000

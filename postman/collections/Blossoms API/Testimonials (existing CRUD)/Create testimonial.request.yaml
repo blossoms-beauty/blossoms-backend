@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/testimonials"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Customer",
+      "role": "Client",
+      "message": "Great service",
+      "image": "/assets/testimonials/1.jpeg",
+      "rating": 5,
+      "isActive": true
+    }
+auth:
+  type: noauth
+order: 3000

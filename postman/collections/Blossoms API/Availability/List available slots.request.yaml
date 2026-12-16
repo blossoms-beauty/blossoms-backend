@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/availability?from={{fromDate}}&to={{toDate}}&durationMin={{durationMin}}"
+method: GET
+queryParams:
+  from: "{{fromDate}}"
+  to: "{{toDate}}"
+  durationMin: "{{durationMin}}"
+auth:
+  type: noauth
+order: 1000

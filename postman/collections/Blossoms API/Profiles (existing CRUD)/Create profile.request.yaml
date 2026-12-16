@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/profiles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Customer",
+      "email": "customer@example.com",
+      "age": 30,
+      "phone": "+447700900000",
+      "address": "201 Newcastle Street",
+      "occupation": "Customer",
+      "isActive": true
+    }
+auth:
+  type: noauth
+order: 3000
