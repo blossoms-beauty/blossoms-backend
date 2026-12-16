@@ -3,18 +3,32 @@ import {
   Controller,
   Delete,
   Get,
-  NotFoundException,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
   Put,
+  Query,
+  UseGuards,
 } from '@nestjs/common';
-import { UsersService } from './users.service';
+import {
+  type AuthenticatedUser,
+  CurrentUser,
+  RequirePermission,
+} from '../auth/auth.decorators';
+import { CmsAuthGuard } from '../auth/cms-auth.guard';
+import {
+  CreateCmsUserDto,
+  UpdateCmsUserDto,
+  UpdatePermissionsDto,
+} from './dto/cms-user.dto';
 import { UserDto } from './dto/user.dto';
+import { UsersService } from './users.service';
 
 @Controller('users')
 export class UsersController {
   constructor(private userService: UsersService) {}
+
   @Get()
   findAll() {
     return this.userService.findAll();
@@ -22,11 +36,7 @@ export class UsersController {
 
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
-    try {
-      return this.userService.findOne(id);
-    } catch (error) {
-      throw new NotFoundException(error.message);
-    }
+    return this.userService.findOne(id);
   }
 
   @Post()
@@ -42,5 +52,63 @@ export class UsersController {
   @Delete(':id')
   deleteUser(@Param('id', ParseIntPipe) id: number) {
     return this.userService.deleteUser(id);
+  }
+}
+
+@Controller('admin/users')
+@UseGuards(CmsAuthGuard)
+export class AdminUsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get('meta')
+  getMeta() {
+    return this.usersService.getCmsMeta();
+  }
+
+  @Get()
+  @RequirePermission('users', 'view')
+  findAll(@Query('includeCustomers') includeCustomers?: string) {
+    return this.usersService.findCmsUsers(includeCustomers === 'true');
+  }
+
+  @Get(':id')
+  @RequirePermission('users', 'view')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.usersService.findCmsUserById(id);
+  }
+
+  @Post()
+  @RequirePermission('users', 'create')
+  create(@Body() input: CreateCmsUserDto) {
+    return this.usersService.createCmsUser(input);
+  }
+
+  @Patch(':id')
+  @RequirePermission('users', 'edit')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() input: UpdateCmsUserDto,
+    @CurrentUser() actor: AuthenticatedUser,
+  ) {
+    return this.usersService.updateCmsUser(id, input, actor);
+  }
+
+  @Put(':id/permissions')
+  @RequirePermission('users', 'edit')
+  updatePermissions(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() input: UpdatePermissionsDto,
+    @CurrentUser() actor: AuthenticatedUser,
+  ) {
+    return this.usersService.updateCmsUserPermissions(id, input, actor);
+  }
+
+  @Delete(':id')
+  @RequirePermission('users', 'delete')
+  remove(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() actor: AuthenticatedUser,
+  ) {
+    return this.usersService.deleteCmsUser(id, actor);
   }
 }

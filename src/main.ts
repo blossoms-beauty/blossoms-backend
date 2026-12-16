@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { BadRequestException, ValidationPipe } from '@nestjs/common';
@@ -25,12 +26,7 @@ async function bootstrap() {
       },
     }),
   );
-
-  const port = Number(process.env.PORT) || 3000;
-
-  await app.listen(port);
-
-  console.log(`🚀 Server is running on http://localhost:${port}`);
+  await app.listen(process.env.PORT ?? 4000);
 }
 
 bootstrap();

@@ -1,0 +1,18 @@
+$kind: collection
+description: Blossoms Beauty API. Start the backend on port 3001 and migrate/seed the database. Run Register or Login to save accessToken for protected appointment requests. Replace sample IDs and credentials before sending writes.
+variables:
+  baseUrl: http://localhost:3001
+  accessToken: ""
+  resourceId: "1"
+  fromDate: 2026-12-08
+  toDate: 2026-12-08
+  durationMin: "30"
+  serviceSlug: holistic-massage-therapies-massage-therapies
+  treatmentId: "1"
+  appointmentStart: 2026-12-08T10:00:00.000Z
+auth:
+  - id: 2c00336f-26cf-4f8a-a5cc-b6692f9078b6
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

@@ -56,10 +56,4 @@ jobs:
 
             docker compose up -d --force-recreate $SERVICE
 
-            if [ "$SERVICE" = "backend-prod" ]; then
-              docker exec blossom-backend-prod npx prisma migrate deploy
-            else
-              docker exec blossom-backend-dev npx prisma migrate deploy
-            fi
-
             docker image prune -f

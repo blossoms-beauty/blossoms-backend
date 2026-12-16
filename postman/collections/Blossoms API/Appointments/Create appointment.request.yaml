@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "startsAt": "{{appointmentStart}}",
+      "treatmentIds": [
+        "{{treatmentId}}"
+      ],
+      "notes": ""
+    }
+order: 1000

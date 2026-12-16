@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/testimonials/{{resourceId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "message": "Updated review",
+      "rating": 5
+    }
+auth:
+  type: noauth
+order: 4000

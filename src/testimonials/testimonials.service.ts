@@ -7,8 +7,16 @@ import { UpdateTestimonialDto } from './dto/update-testimonial.dto';
 export class TestimonialsService {
   constructor(private prisma: PrismaService) {}
 
-  findAll() {
-    return this.prisma.testimonial.findMany();
+  async findAll() {
+    const testimonials = await this.prisma.testimonial.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
+    });
+    return testimonials.map((testimonial) => ({
+      ...testimonial,
+      words: testimonial.message,
+      path: testimonial.image,
+    }));
   }
 
   findOne(id: number) {

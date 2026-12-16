@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+.vscode
+.postman
+postman
+.env
+.env.*
+!.env.example
+*.log
+8.0.0-rc.40

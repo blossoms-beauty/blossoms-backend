@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments"
+method: GET
+order: 2000

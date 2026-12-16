@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/users/{{resourceId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Customer",
+      "email": "customer@example.com",
+      "dob": "1990-01-01",
+      "phone": "+447700900000",
+      "status": true
+    }
+auth:
+  type: noauth
+order: 4000

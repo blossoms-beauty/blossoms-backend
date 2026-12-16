@@ -1,98 +1,39 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Blossoms API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS API for the Blossoms Beauty frontend. Existing profile, user, and testimonial endpoints are retained. The booking catalog and customer booking APIs are added alongside them.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Setup
 
-## Description
+1. Set `DATABASE_URL` to a PostgreSQL database.
+2. Optionally set `FRONTEND_ORIGIN` to a comma-separated list of allowed browser origins. Browser access is disabled when this setting is empty.
+3. Install packages with `npm install`.
+4. Apply migrations with `npx prisma migrate deploy`.
+5. Import the current frontend service and treatment fixtures with `npm run db:seed`.
+6. Start the API with `npm run start:dev` (port 3001 by default).
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+The migration adds address, session, service category, service, treatment, business-hours, appointment, and appointment-item tables. It also extends the existing user and testimonial tables without deleting their data. The seed command is repeatable and updates catalog content by slug/name. Treatments without both a price and duration are marked unavailable for online booking.
 
-## Project setup
+## Frontend contracts
 
-```bash
-$ npm install
-```
+- `GET /catalog` returns active categories with their active services and treatments.
+- `GET /catalog/services/:slug` returns one service with its category and active treatments.
+- `GET /testimonials` returns active testimonials with `name`, `words`, and `path` aliases matching the current frontend fixture shape.
+- `GET /availability?from=YYYY-MM-DD&to=YYYY-MM-DD&durationMin=30` returns `{ availability: [{ date, timezone, slots: [{ id, start, end, status }] }] }`. Dates use salon-local Europe/London business hours. Ranges are limited to 62 days.
+- `POST /auth/register` accepts `firstName`, `lastName`, `email`, `phone`, `password`, optional `marketingOptIn`, and optional address fields (`line1`, `line2`, `town`, `county`, `postcode`, `country`). It returns `{ accessToken, tokenType, expiresAt, user }`.
+- `POST /auth/login` accepts `email` and `password` and returns the same session shape.
+- `GET /auth/me` accepts `Authorization: Bearer <accessToken>` and returns the signed-in customer.
+- `DELETE /auth/session` accepts the bearer token and ends that session.
+- `POST /appointments` accepts the bearer token and `{ startsAt, treatmentIds, notes? }`. Prices and durations are read from the database; overlapping or stale slots are rejected.
+- `GET /appointments` accepts the bearer token and lists that customer's appointments.
+- `DELETE /appointments/:id` accepts the bearer token and cancels only that customer's active appointment.
+- Existing `GET/POST/PUT/DELETE /users`, `/profiles`, and `/testimonials` routes remain available.
 
-## Compile and run the project
+`POST /appointments` expects an ISO 8601 instant returned by the availability API. The frontend currently reads local fixture files and its account form is not yet wired to these endpoints; use the contracts above when connecting those screens.
 
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
+## Checks
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npx prisma validate
+npm run build
+npm test -- --runInBand
 ```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).

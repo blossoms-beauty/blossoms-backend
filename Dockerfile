@@ -1,33 +1,63 @@
-FROM node:24-alpine AS builder
+
+# ==========================================
+# 1. Dependencies
+# ==========================================
+FROM node:20-alpine AS deps
 
 WORKDIR /app
 
-COPY package*.json ./
+RUN apk add --no-cache openssl
+
+COPY package.json package-lock.json ./
 
 RUN npm ci
 
-COPY prisma ./prisma
 
-RUN npx prisma generate
-
-COPY . .
-
-RUN npm run build
-
-FROM node:24-alpine
+# ==========================================
+# 2. Build
+# ==========================================
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
+RUN apk add --no-cache openssl
 
-RUN npm ci --omit=dev
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
 
-COPY prisma ./prisma
+# Temporary URL for Prisma Client generation.
+# No live database connection is required.
+RUN DATABASE_URL="postgresql://blossoms:blossoms@localhost:5432/db_blossoms?schema=public" npx prisma generate
 
-RUN npx prisma generate
+# Compile NestJS application
+RUN npm run build
 
+
+# ==========================================
+# 3. Production
+# ==========================================
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+RUN apk add --no-cache openssl
+
+ENV NODE_ENV=production
+ENV PORT=4000
+
+# Application dependencies and Prisma CLI
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/package-lock.json ./
+COPY --from=builder /app/node_modules ./node_modules
+
+# Prisma configuration and schema
+COPY --from=builder /app/prisma.config.ts ./
+COPY --from=builder /app/prisma ./prisma
+
+# Compiled NestJS application
 COPY --from=builder /app/dist ./dist
 
-EXPOSE 3000
+EXPOSE 4000
 
-CMD ["node", "dist/src/main.js"]
+# Apply database migrations before starting API
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/prisma/seed-admin.js && node dist/src/main.js"]
