@@ -1,5 +1,8 @@
-import 'dotenv/config';
+import { config as loadEnv } from 'dotenv';
 import { PrismaClient } from '@prisma/client';
+
+loadEnv({ path: '.env' });
+loadEnv({ path: '.env.local' });
 import {
   DEFAULT_AVAILABILITY,
   DEFAULT_BOOKINGS,
